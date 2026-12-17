@@ -97,7 +97,19 @@ python src\stage470_final_v6_submission_rebuild.py
 ```
 
 后续汇总、不确定性、来源追踪、资源边界和包级审计由 `stage478` 至 `stage485`
-脚本实现。运行前需要从官方来源取得观测数据并准备冻结中间产物。协议 JSON 中的历史
+脚本实现。扩展基准对照、敏感性、消融及多站恢复分析由 `stage512` 至 `stage516` 实现
+（支持通过环境变量 `PFBD_CR_ROOT` 与 `PFBD_CR_SURFACE_PARQUET` 指定工作区路径）：
+
+- `src/stage512_titan_recalibration_split.py`：TITAN 业务空间质量控制对照、14 d/30 d
+  严格因果滚动重校准、拆分校准及经验混合衰减验证。
+- `src/stage513_matched_far_ttfa.py`：TimesNet 等 FAR 对齐评估与全九类攻击场景首次告警延迟（TTFA）统计。
+- `src/stage514_drift_sensitivity_evasion.py`：慢漂移与低幅值偏移参数扫描，以及白盒自适应逃逸上界测算。
+- `src/stage515_granular_ablation_sensitivity.py`：从纯物理残差起步的严格递增消融、空间门控独立验证、
+  单形态特征排序，以及融合权重 $\lambda$ 与邻域规模 $|\mathcal{N}_s|$ 敏感性分析。
+- `src/stage516_causal_recovery_benchmarks.py`：六盘山 10 min 自然温差分布审计、四组严格因果基线
+  （LOCF、Kalman、EWMA、AR(1)）对比及 35 折多站协同状态恢复评估。
+
+运行前需要从官方来源取得观测数据并准备冻结中间产物。协议 JSON 中的历史
 路径是来源记录；在其他机器运行时，应复制协议并调整本地路径，不应修改已发布协议来
 适配自己的目录。
 

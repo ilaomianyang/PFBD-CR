@@ -3,7 +3,7 @@ message: "If you use this code, please cite the PFBD-CR software record or the a
 title: "PFBD-CR: Physics-Informed False-Alarm-Bounded Defense and Causal Recovery for Meteorological Sensor Streams"
 authors:
   - name: "ilaomianyang"
-version: 1.0.1
-date-released: 2026-11-18
+version: 1.1.0
+date-released: 2026-12-17
 license: MIT
 repository-code: "https://github.com/ilaomianyang/PFBD-CR"

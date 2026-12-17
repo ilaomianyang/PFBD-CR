@@ -103,6 +103,24 @@ python src\stage470_final_v6_submission_rebuild.py
 Post-review aggregation, uncertainty, provenance, resource, and package audits
 are implemented by the corresponding `stage478` to `stage485` scripts.
 
+Extended benchmark, sensitivity, ablation, and recovery analyses are provided by
+`stage512` to `stage516` in `src/` (reading workspace data relative to
+`PFBD_CR_ROOT` and optional `PFBD_CR_SURFACE_PARQUET`):
+
+- `src/stage512_titan_recalibration_split.py`: TITAN-style operational spatial QC
+  comparison, strictly causal 14-d/30-d rolling recalibration, split calibration,
+  and empirical mixing decay checks.
+- `src/stage513_matched_far_ttfa.py`: Matched-FAR alignment against TimesNet and
+  Time-to-First-Alarm (`TTFA`) onset latency evaluation.
+- `src/stage514_drift_sensitivity_evasion.py`: Slow-drift/low-amplitude offset
+  parameter sweeps and white-box adaptive evasion upper bounds.
+- `src/stage515_granular_ablation_sensitivity.py`: Strict incremental module
+  ablation, spatial gating isolation, individual morphology ranking, and
+  sensitivity to fusion weight `lambda` and neighborhood size `|N_s|`.
+- `src/stage516_causal_recovery_benchmarks.py`: Liupanshan 10-min natural
+  `|Delta T|` distribution audit, strictly causal baseline comparisons
+  (`LOCF`, Kalman, EWMA, AR(1)), and multi-station collaborative recovery.
+
 These scripts expect a study workspace containing the original provider data
 and frozen intermediate artifacts. Those files are intentionally not
 redistributed. Protocol JSON files retain machine-specific historical paths as
