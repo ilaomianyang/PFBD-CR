@@ -168,7 +168,7 @@ def plot_fig8_real() -> dict:
     pq = pd.read_parquet(PARQUET_SM)
     pq["ts_utc"] = pd.to_datetime(pq["timestamp_utc"], utc=True)
     st10 = (
-        pq.groupby(["station_key", pd.Grouper(key="ts_utc", freq="10min")])["气温"]
+        pq.groupby(["station_key", pd.Grouper(key="ts_utc", freq="10min", label="right", closed="right")])["气温"]
         .mean()
         .unstack("station_key")
         .sort_index()
@@ -192,13 +192,14 @@ def plot_fig8_real() -> dict:
     x_pfbd = np.zeros(n, dtype=float)
     x_locf = np.zeros(n, dtype=float)
     clean_hist = []
-    last_good = obs[0] if np.isfinite(obs[0]) else float(truth[0])
+    first_finite_idx = int(np.flatnonzero(np.isfinite(obs))[0])
+    last_good = float(obs[first_finite_idx])
 
     for i in range(n):
         xi = obs[i]
         is_al = bool(alerts[i] or (not np.isfinite(xi)))
         if i == 0:
-            v0 = xi if np.isfinite(xi) else float(truth[0])
+            v0 = float(xi) if np.isfinite(xi) else last_good
             x_pfbd[0] = x_locf[0] = v0
             clean_hist.append(v0)
             last_good = v0
