@@ -192,14 +192,14 @@ def plot_fig8_real() -> dict:
     x_pfbd = np.zeros(n, dtype=float)
     x_locf = np.zeros(n, dtype=float)
     clean_hist = []
-    first_finite_idx = int(np.flatnonzero(np.isfinite(obs))[0])
-    last_good = float(obs[first_finite_idx])
+    assert np.isfinite(obs[0]), "Warm-start initial observation must be finite"
+    last_good = float(obs[0])
 
     for i in range(n):
         xi = obs[i]
         is_al = bool(alerts[i] or (not np.isfinite(xi)))
         if i == 0:
-            v0 = float(xi) if np.isfinite(xi) else last_good
+            v0 = float(xi)
             x_pfbd[0] = x_locf[0] = v0
             clean_hist.append(v0)
             last_good = v0

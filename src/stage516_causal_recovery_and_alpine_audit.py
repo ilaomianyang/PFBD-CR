@@ -293,13 +293,14 @@ def run_liupanshan_eq19_benchmark() -> None:
         kal_z, kal_p = None, 1.0
         ew, tr = None, 0.0
         ar_hist = []
-        last_good = obs[0] if np.isfinite(obs[0]) else float(truth[0])
+        assert np.isfinite(obs[0]), f"Warm-start initial observation must be finite for ({seed}, {held})"
+        last_good = float(obs[0])
 
         for i in range(n):
             xi = obs[i]
             is_al = bool(alerts[i] or (not np.isfinite(xi)))
             if i == 0:
-                v0 = xi if np.isfinite(xi) else float(truth[0])
+                v0 = float(xi)
                 x_pfbd[0] = x_locf[0] = x_kal[0] = x_ewma[0] = x_ar1[0] = v0
                 clean_hist.append(v0)
                 kal_z = ew = last_good = v0
